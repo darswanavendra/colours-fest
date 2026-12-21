@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLOURS FEST 2K27 | Aditya University</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#342b20;--pu:#765a3a;--pk:#8a5a34;--ye:#eee4d0;--bg:#f6f1e6;--card:#ffffff;color-scheme:light}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3,.logo{font-family:'Baloo 2',cursive;line-height:1.15}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--card);display:flex;flex-wrap:wrap;gap:.2rem;align-items:center;padding:.6rem 4vw;box-shadow:0 2px 14px #7a4e2d33}
+.logo{font-size:1.4rem;color:var(--pk);margin-right:auto}
+nav a{text-decoration:none;font-weight:700;font-size:.8rem;padding:.35rem .65rem;border-radius:8px}
+nav a.on{background:var(--pu);color:#fff}#menu{display:none}
+main{max-width:1100px;margin:auto;padding:1.5rem 4vw;min-height:70vh;animation:in .35s}
+@keyframes in{from{opacity:0}}
+.hero{text-align:center;background:var(--card);border:1px solid #e3d8c2;border-radius:16px;padding:4rem 1rem}
+.hero h1{font-size:clamp(2.1rem,7vw,4.5rem)}
+button,.btn{font:700 .9rem Nunito,sans-serif;border:0;border-radius:8px;padding:.6rem 1.2rem;background:var(--pu);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:.25rem;transition:transform .2s}
+button:hover,.btn:hover{transform:translateY(-3px)}.alt{background:var(--ye);color:#3b2f24}
+h2{font-size:2rem;margin:1.8rem 0 .8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px #7a4e2d22;padding:1rem}
+.ban{margin:-1rem -1rem .8rem;height:130px;display:grid;place-items:center;font-size:3.5rem;background:center/cover}
+input,select,textarea{width:100%;font:inherit;padding:.6rem;border:2px solid #b08d6a66;border-radius:12px;background:var(--card);color:var(--ink)}
+label{display:block;font-weight:700;margin-bottom:.7rem}
+form{max-width:560px}.err{color:var(--pk);font-weight:700}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:.5rem;border-bottom:1px solid #b08d6a55;text-align:left}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#3b2f24;color:#fff;padding:.7rem 1.2rem;border-radius:14px;z-index:9}#toast:empty{display:none}
+footer{background:#ebe2cf;color:var(--ink);text-align:center;padding:2rem 1rem}footer a{margin:0 .5rem}
+@media(max-width:850px){#menu{display:block}nav .links{display:none;width:100%}nav .links.open{display:grid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ink:#0f172a;--pu:#4c1d95;--pk:#4c1d95;--ye:#f5f0e1;--bg:#fff}
+nav,footer{background:#0f172a;color:#fff}.logo{color:#d4af37}nav a.on{background:#d4af37;color:#0f172a}#menu{background:#4c1d95}
+.hero{background:#4c1d95;color:#fff;border:0;border-bottom:6px solid #d4af37}
+.reg,#r button,.hero .reg{background:#d4af37;color:#0f172a}
+.card{background:#f5f3ff;border:1px solid #ddd6fe;box-shadow:none}
+.ban{background-color:#f5f0e1}
+form{background:#fff;border:1px solid #e7dcc5;border-top:5px solid #4c1d95;border-radius:12px;padding:1.2rem}
+h2+p{background:#f5f0e1;padding:.4rem .8rem;border-radius:8px}
+body.dash{background:#f8fafc}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#home">COLOURS 2K27</a><button id="menu" aria-label="Menu">☰</button><div class="links" id="links"></div></nav>
+<main id="app">Loading…</main>
+<div id="toast" role="status"></div>
+<footer><h3>COLOURS FEST 2K27</h3><p><a href="#home">Home</a><a href="#events">Events</a><a href="#register">Register</a><a href="#login">Login</a><a href="#contact">Contact</a><a href="#coordinator">Coordinator</a><a href="#organizer">Organizer</a></p><p><a href="https://instagram.com">Instagram</a><a href="https://youtube.com">YouTube</a><a href="https://facebook.com">Facebook</a></p><p>© 2027 Aditya University. Student project with sample data.</p></footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mem={};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('cf_'+k))??d}catch{return mem[k]??d}};
+const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('cf_'+k,JSON.stringify(v))}catch{toast('Browser storage is full or blocked. Data was not saved.')}};
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
+
+const CATS={Cultural:'💃 Solo Dance,🕺 Group Dance,🎤 Singing,🎸 Music,🎭 Drama',Sports:'🏏 Cricket,🏐 Volleyball,🏸 Badminton,♟️ Chess,🏃 Athletics',Technical:'💻 Coding Competition,🧠 Technical Quiz,🖌️ Poster Making,📷 Photography,🎨 Art Competition',Fun:'🎯 Fun Games,🌟 Talent Show,🎉 Entertainment Activities'};
+const TEAM=['Group Dance','Music','Drama','Cricket','Volleyball'];
+function seed(){let n=0,out=[];for(const c in CATS)CATS[c].split(',').forEach(x=>{const i=x.indexOf(' '),name=x.slice(i+1);out.push({id:'E'+(++n),name,icon:x.slice(0,i),cat:c,desc:`Sample event: show your best in ${name}.`,date:'2027-01-0'+(7+n%3),start:'',end:'',venue:'To be announced',deadline:'2027-01-05',type:TEAM.includes(name)?'Team':'Individual',cap:50,rules:'Carry your college ID. Report on time. Judges’ decisions are final. (Sample rules)',elig:'Students with a valid college ID',coord:'To be announced',img:''})});return out}
+if(!get('events'))set('events',seed());
+const events=()=>get('events',[]),users=()=>get('users',[]),regs=()=>get('regs',[]);
+const me=()=>users().find(u=>u.id===get('session'));
+const isAdmin=()=>{try{return sessionStorage.cfAdmin==='1'}catch{return mem.admin}};
+const cid=()=>{try{return sessionStorage.cfCoord}catch{return mem.cid}},setCid=v=>{mem.cid=v;try{sessionStorage.cfCoord=v}catch{}};
+const coords=()=>get('coords',[]),cname=e=>coords().find(c=>c.id===e?.coordId)?.name||'Not assigned';
+const roles='<p><a class="btn" href="#login">Participant login</a><a class="btn" href="#coordinator">Event coordinator login</a><a class="btn" href="#organizer">Fest organizer login</a></p>';
+const COLS=['id','name','roll','email','mobile','college','dept','year','event','team','leader','members','on','status'];
+const grid=(l,c=COLS)=>`<div class="scroll"><table><tr>${c.map(k=>`<th>${k}`).join('')}${l.map(r=>`<tr>${c.map(k=>`<td>${esc(r[k])}`).join('')}`).join('')}</table></div>`;
+const setAdmin=v=>{mem.admin=v;try{sessionStorage.cfAdmin=v?'1':''}catch{}};
+async function hash(p,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+const time=e=>e.start?`${e.start}${e.end?' to '+e.end:''}`:'Time to be announced';
+const left=e=>Math.max(0,e.cap-regs().filter(r=>r.eventId===e.id).length);
+const banner=(e,i)=>`<div class="ban" style="${e.img?`background-image:url(${esc(e.img)})`:`background-image:linear-gradient(135deg,#f5f0e1,#e7dcc5)`}">${e.img?'':e.icon||'🎊'}</div>`;
+const card=(e,i)=>`<article class="card">${banner(e,i)}<h3><a href="#event/${e.id}">${esc(e.name)}</a></h3><p>${esc(e.desc)}</p><p>📅 ${e.date}<br>⏰ ${esc(time(e))}<br>📍 ${esc(e.venue)}<br>⌛ Register by ${e.deadline}<br>👥 ${e.type}</p><a class="btn reg" href="#register/${e.id}">Register Now</a><a class="btn alt" href="#event/${e.id}">Details</a></article>`;
+const field=(l,n,t='text',v='',x='required')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(v)}" ${x}></label>`;
+const pw=(l,n)=>field(l,n,'password','','required minlength="8"');
+const show='<label><input type="checkbox" style="width:auto" onchange="document.querySelectorAll(\'[name=pass],[name=pass2]\').forEach(i=>i.type=this.checked?\'text\':\'password\')"> Show password</label>';
+const form=(id,body,btn)=>`<form id="${id}">${body}<p class="err" role="alert"></p><button>${btn}</button></form>`;
+function on(id,fn){$('#'+id).onsubmit=async ev=>{ev.preventDefault();const f=ev.target,d=Object.fromEntries(new FormData(f));for(const k in d)if(typeof d[k]==='string'&&!k.startsWith('pass'))d[k]=d[k].trim();const m=await fn(d,f);if(m)f.querySelector('.err').textContent=m}}
+function save(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text]));a.download=name;a.click()}
+
+const pages={
+home(){app.innerHTML=`<section class="hero"><h1>WELCOME TO COLOURS FEST 2K27</h1><h3>Aditya University’s Grand Youth Festival</h3><p>“Celebrate Talent, Creativity, Culture, and Togetherness!”</p><p><b>January 7, 8 and 9, 2027 at Aditya University, Surampalem</b></p><a class="btn alt" href="#events">Explore Events</a><a class="btn reg" href="#register">Register Now</a><a class="btn" href="#login">Login</a><a class="btn alt" href="#schedule">View Schedule</a></section><h2>Featured events (sample)</h2><div class="grid">${events().slice(0,3).map(card).join('')}</div><h2>Festival highlights</h2><div class="grid">${['🎭 Three days of culture and stage performances','🏆 Sports contests for individuals and teams','💡 Technical and creative challenges'].map(t=>`<div class="card"><h3>${t}</h3></div>`).join('')}</div>${about}`},
+about(){app.innerHTML=about},
+events(){app.innerHTML=`<h2>Events</h2><p>Sample events until officially confirmed.</p><input id="q" placeholder="Search events" aria-label="Search events"><select id="c" aria-label="Category"><option value="">All categories</option>${Object.keys(CATS).map(c=>`<option>${c}</option>`).join('')}</select><br><br><div class="grid" id="list"></div>`;const f=()=>{$('#list').innerHTML=events().filter(e=>e.name.toLowerCase().includes($('#q').value.toLowerCase())&&(!$('#c').value||e.cat===$('#c').value)).map(card).join('')||'No events match. Try another search.'};$('#q').oninput=$('#c').onchange=f;f()},
+event(id){const e=events().find(x=>x.id===id);if(!e)return location.hash='events';app.innerHTML=`<div class="card">${banner(e,2)}<h2>${esc(e.name)}</h2><p>${esc(e.desc)}</p>${[['Category',e.cat],['Rules',e.rules],['Eligibility',e.elig],['Date and time',e.date+', '+time(e)],['Venue',e.venue],['Coordinator',cname(e)],['Registration deadline',e.deadline],['Available slots',left(e)]].map(([k,v])=>`<p><b>${k}:</b> ${esc(v)}</p>`).join('')}<a class="btn reg" href="#register/${e.id}">Register Now</a></div>`},
+register(id){const u=me();if(!u){set('next',location.hash.slice(1)||'register');toast('Please log in to register.');return location.hash='login'}
+app.innerHTML=`<h2>Register for an event</h2>`+form('r',field('Full name','name','text',u.name)+field('Student registration number','roll','text',u.sid)+field('Email','email','email',u.email,'readonly')+field('Mobile number','mobile','tel','','required pattern="[6-9][0-9]{9}"')+field('College name','college','text',u.college)+field('Department','dept','text',u.dept)+`<label>Year of study<select name="year"><option>1<option>2<option>3<option>4</select></label><label>Event<select name="eventId" id="ev">${events().map(e=>`<option value="${e.id}" ${e.id===id?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><p id="pt"></p><div id="team"></div>`,'Confirm registration');
+const f=()=>{const e=events().find(x=>x.id===$('#ev').value);if(!e)return;$('#pt').textContent='Participation type: '+e.type;$('#team').innerHTML=e.type==='Team'?field('Team name','team')+field('Team leader','leader','text',u.name)+field('Team members (comma separated)','members'):''};$('#ev').onchange=f;f();
+on('r',d=>{const e=events().find(x=>x.id===d.eventId),all=regs();if(!e)return'Choose an event.';if(all.some(r=>r.eventId===e.id&&(r.userId===u.id||r.roll.toLowerCase()===d.roll.toLowerCase())))return'You are already registered for this event.';if(new Date()>new Date(e.deadline+'T23:59:59'))return'Registration for this event has closed.';if(!left(e))return'This event is full.';const r={...d,id:'CF27-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase(),userId:u.id,type:e.type,on:new Date().toLocaleDateString(),status:'Confirmed'};set('regs',[...all,r]);toast('Registered. Your ID is '+r.id);location.hash='my'})},
+login(){if(me())return location.hash='my';app.innerHTML=`${roles}<h2>Participant login</h2>${form('l',field('Email','email','email')+pw('Password','pass')+show,'Login')}<p>Forgot your password? Ask the event desk; email reset needs a server.</p><h2>Create an account</h2>${form('s',field('Full name','name')+field('Email','email','email')+field('Student ID','sid')+field('College name','college')+field('Department','dept')+pw('Password','pass')+pw('Confirm password','pass2')+show,'Sign up')}`;
+const enter=id=>{set('session',id);const n=get('next','my');set('next','my');toast('You are logged in.');location.hash=n};
+on('l',async d=>{const u=users().find(x=>x.email===d.email.toLowerCase());if(!u||u.hash!==await hash(d.pass,u.salt))return'Email or password is incorrect.';enter(u.id)});
+on('s',async d=>{d.email=d.email.toLowerCase();if(d.pass!==d.pass2)return'Passwords do not match.';if(users().some(x=>x.email===d.email))return'An account with this email exists. Log in instead.';const salt=crypto.randomUUID(),{pass,pass2,...p}=d,u={...p,id:crypto.randomUUID(),salt,hash:await hash(pass,salt),role:'student'};set('users',[...users(),u]);enter(u.id)})},
+my(){const u=me();if(!u){set('next','my');return location.hash='login'}const mine=regs().filter(r=>r.userId===u.id),ev=r=>events().find(e=>e.id===r.eventId);
+app.innerHTML=`<h2>Welcome, ${esc(u.name)}</h2><p>${mine.length} registered. ${mine.filter(r=>ev(r)?.date>=new Date().toISOString().slice(0,10)).length} upcoming.</p><button id="out">Logout</button><div class="grid">${mine.map(r=>`<div class="card"><h3>${esc(ev(r)?.name)}</h3><p>ID: ${r.id}<br>Date: ${ev(r)?.date}<br>Status: ${r.status}</p><a class="btn alt" href="#event/${r.eventId}">Details</a><button data-d="${r.id}">Download confirmation</button></div>`).join('')||'<p>No registrations yet. <a href="#events">Browse events</a></p>'}</div><h2>Events you can register for</h2><div class="grid">${events().filter(e=>!mine.some(r=>r.eventId===e.id)&&left(e)&&new Date()<=new Date(e.deadline+'T23:59:59')).map(card).join('')||'No open events right now.'}</div><h2>Update profile</h2>${form('p',field('Full name','name','text',u.name)+field('College name','college','text',u.college)+field('Department','dept','text',u.dept),'Save profile')}`;
+$('#out').onclick=()=>{set('session',null);location.hash='home';toast('Logged out.')};
+app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const r=mine.find(x=>x.id===b.dataset.d),e=ev(r);save(r.id+'.txt',`COLOURS FEST 2K27\nRegistration ID: ${r.id}\nName: ${r.name}\nRoll no: ${r.roll}\nEvent: ${e.name}\nDate: ${e.date}\nVenue: ${e.venue}\nTeam: ${r.team||'-'}\nStatus: ${r.status}`)});
+on('p',d=>{set('users',users().map(x=>x.id===u.id?{...x,...d}:x));toast('Profile saved.');route()})},
+schedule(){app.innerHTML='<h2>Festival schedule</h2><p>Sample day allocation. Final timings will be published by the organisers.</p>'+[7,8,9].map((d,i)=>`<h2>Day ${i+1}: January ${d}, 2027</h2><div class="grid">${events().filter(e=>e.date==='2027-01-0'+d).sort((a,b)=>a.start.localeCompare(b.start)).map(e=>`<div class="card"><h3>${esc(e.name)}</h3><p>Start: ${e.start||'TBA'}<br>End: ${e.end||'TBA'}<br>Venue: ${esc(e.venue)}<br>Category: ${e.cat}</p></div>`).join('')}</div>`).join('')},
+contact(){app.innerHTML=`<h2>Contact us</h2><p>Aditya University, Surampalem, Andhra Pradesh<br>Festival phone and email: to be announced<br><a href="https://www.google.com/maps/search/Aditya+University+Surampalem" target="_blank" rel="noopener">Open location in Google Maps</a></p>`+form('m',field('Name','name')+field('Email','email','email')+'<label>Message<textarea name="msg" rows="4" required></textarea></label>','Submit');on('m',(d,f)=>{set('msgs',[...get('msgs',[]),d]);f.reset();toast('Message saved for the admin on this device.')})},
+coordinator(){const c=coords().find(x=>x.id===cid());if(!c){app.innerHTML=roles+'<h2>Event coordinator login</h2><p>Your fest organizer creates this account.</p>'+form('c',field('Email','email','email')+pw('Password','pass'),'Login');return on('c',async d=>{const u=coords().find(x=>x.email===d.email.toLowerCase());if(!u||u.hash!==await hash(d.pass,u.salt))return'Email or password is incorrect.';setCid(u.id);route()})}
+const mine=events().filter(e=>e.coordId===c.id);app.innerHTML=`<h2>Coordinator: ${esc(c.name)}</h2><button id="out">Logout</button>`+(mine.map(e=>{const l=regs().filter(r=>r.eventId===e.id).map(r=>({...r,event:e.name}));return`<h2>${esc(e.name)} (${l.length} registered)</h2>${l.length?grid(l):'<p>No participants yet.</p>'}`}).join('')||'<p>No events are assigned to you yet. Ask the fest organizer.</p>');$('#out').onclick=()=>{setCid('');route()}},
+organizer(id){if(!isAdmin()){const a=get('admin');app.innerHTML=roles+`<h2>${a?'Fest organizer login':'Set the fest organizer password'}</h2>`+form('a',pw('Password','pass'),a?'Login':'Create password');return on('a',async d=>{const salt=a?.salt||crypto.randomUUID(),h=await hash(d.pass,salt);if(a&&a.hash!==h)return'Incorrect password.';if(!a)set('admin',{salt,hash:h});setAdmin(true);route()})}
+const E=events(),R=regs(),e=E.find(x=>x.id===id)||{};
+app.innerHTML=`<h2>Fest organizer dashboard</h2><button id="out">Logout</button><div class="grid">${[['Students registered',new Set(R.map(r=>r.userId)).size],['Total events',E.length],['Registrations',R.length],['Upcoming events',E.filter(x=>x.date>=new Date().toISOString().slice(0,10)).length]].map(([k,v])=>`<div class="card"><h2>${v}</h2>${k}</div>`).join('')}</div>
+<h2>${e.id?'Edit':'Add'} event</h2>`+form('e',field('Name','name','text',e.name)+`<label>Category<select name="cat">${Object.keys(CATS).map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>Type<select name="type"><option>Individual<option ${e.type==='Team'?'selected':''}>Team</select></label>`+[['Description','desc'],['Venue','venue'],['Rules','rules'],['Eligibility','elig']].map(([l,n])=>field(l,n,'text',e[n])).join('')+field('Date','date','date',e.date||'2027-01-07','required min="2027-01-07" max="2027-01-09"')+field('Start time','start','time',e.start,'')+field('End time','end','time',e.end,'')+field('Registration deadline','deadline','date',e.deadline)+field('Capacity','cap','number',e.cap||50,'required min="1"')+field('Image (under 300 KB)','file','file','','accept="image/*"'),'Save event')+
+`<h2>Add event coordinator</h2>`+form('k',field('Name','name')+field('Email','email','email')+pw('Password','pass'),'Add coordinator')+
+`<h2>Events and coordinators</h2><div class="scroll"><table><tr><th>Event<th>Coordinator<th>Registered<th>Actions${E.map(x=>`<tr><td>${esc(x.name)}<td><select data-a="${x.id}" aria-label="Coordinator for ${esc(x.name)}"><option value="">Not assigned</option>${coords().map(c=>`<option value="${c.id}" ${c.id===x.coordId?'selected':''}>${esc(c.name)} (${esc(c.email)})</option>`).join('')}</select><td>${R.filter(r=>r.eventId===x.id).length}<td><a class="btn alt" href="#organizer/${x.id}">Edit</a><button data-x="${x.id}">Delete</button>`).join('')}</table></div>
+<h2>Registrations</h2><input id="q" placeholder="Search name, roll number or ID"><select id="fe"><option value="">All events</option>${E.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button id="csv">Export CSV</button><div class="scroll" id="tbl"></div><h2>Messages</h2>${get('msgs',[]).map(m=>`<p><b>${esc(m.name)}</b> (${esc(m.email)}): ${esc(m.msg)}</p>`).join('')||'None yet.'}`;
+const cols=[...COLS,'coordinator'];
+const rows=()=>R.filter(r=>(!$('#fe').value||r.eventId===$('#fe').value)&&(r.name+r.roll+r.id).toLowerCase().includes($('#q').value.toLowerCase())).map(r=>({...r,event:E.find(x=>x.id===r.eventId)?.name,coordinator:cname(E.find(x=>x.id===r.eventId))}));
+const draw=()=>$('#tbl').innerHTML=grid(rows(),cols);
+app.querySelectorAll('[data-a]').forEach(q=>q.onchange=()=>{set('events',events().map(x=>x.id===q.dataset.a?{...x,coordId:q.value}:x));toast('Coordinator updated.');route()});
+on('k',async d=>{d.email=d.email.toLowerCase();if(coords().some(c=>c.email===d.email))return'This email is already a coordinator.';const salt=crypto.randomUUID(),h=await hash(d.pass,salt);set('coords',[...coords(),{id:'C'+Date.now(),name:d.name,email:d.email,salt,hash:h}]);toast('Coordinator added. Now assign events.');route()});
+$('#q').oninput=$('#fe').onchange=draw;draw();
+$('#csv').onclick=()=>save('registrations.csv',[cols,...rows().map(r=>cols.map(c=>r[c]??''))].map(a=>a.map(v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`).join(',')).join('\n'));
+$('#out').onclick=()=>{setAdmin(false);location.hash='home'};
+app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;return b.textContent='Click again to delete event and its registrations'}set('events',E.filter(x=>x.id!==b.dataset.x));set('regs',R.filter(r=>r.eventId!==b.dataset.x));route()});
+on('e',async d=>{const file=d.file;delete d.file;let img=e.img||'';if(file.size>3e5)return'Image must be under 300 KB.';if(file.size)img=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});const n={...e,...d,cap:+d.cap,img,id:e.id||'E'+Date.now()};set('events',e.id?E.map(x=>x.id===e.id?n:x):[...E,n]);toast('Event saved.');location.hash='organizer';route()})}
+};
+const about='<h2>About COLOURS</h2><p>COLOURS is a youth festival at Aditya University, Surampalem, bringing students together for culture, sport, technology and fun.</p>';
+function route(){const[p,id]=(location.hash.slice(1)||'home').split('/');document.body.classList.toggle('dash',['my','organizer','coordinator'].includes(p));(pages[p]||pages.home)(id);
+$('#links').innerHTML=[['home','HOME'],['about','ABOUT'],['events','EVENTS'],['schedule','SCHEDULE'],['register','REGISTER'],['login','LOGIN'],['my','MY REGISTRATIONS'],['contact','CONTACT']].map(([h,t])=>`<a href="#${h}" class="${h===p||h==='login'&&(p==='coordinator'||p==='organizer')?'on':''}">${t}</a>`).join('');$('#links').classList.remove('open');scrollTo(0,0)}
+$('#menu').onclick=()=>$('#links').classList.toggle('open');
+async function seedStudents(){if(get('seed500'))return;
+const F='Aarav Aditya Akhil Ananya Anil Bhavya Charan Deepika Divya Ganesh Harika Harsha Kavya Keerthi Lokesh Manasa Naveen Nikhil Pooja Pranav Rahul Ravi Sandhya Sneha Tejaswi'.split(' '),L='Kumar Reddy Sharma Naidu Varma Chowdary Prasad Devi Teja Goud Murthy Sastry Babu Priya Krishna Swamy Gupta Verma Patnaik Yadav'.split(' '),D=['CSE','ECE','EEE','Mechanical','Civil','IT'];
+const E=events(),U=users(),R=regs();if(!E.length)return;
+for(let i=0;i<500;i++){const name=F[i%25]+' '+L[Math.floor(i/25)],h=name.replace(' ','').toLowerCase(),email=h+'2027@gmail.com';if(U.some(u=>u.email===email))continue;
+const n=String(i+1).padStart(3,'0'),id='S'+n,salt='s'+n,sid='SAMPLE'+n,dept=D[i%6],college='Aditya University',e=E[i%E.length],team=e.type==='Team';
+U.push({id,name,email,sid,college,dept,salt,hash:await hash(h+'@23',salt),role:'student'});
+if(R.filter(r=>r.eventId===e.id).length<e.cap)R.push({id:'CF27-S'+n,userId:id,eventId:e.id,name,roll:sid,email,mobile:'90000'+String(i).padStart(5,'0'),college,dept,year:String(i%4+1),type:e.type,team:team?'Team '+n:'',leader:team?name:'',members:team?'Sample members':'',on:new Date().toLocaleDateString(),status:'Confirmed'})}
+set('users',U);set('regs',R);set('seed500',true)}
+onhashchange=route;seedStudents().catch(()=>toast('Sample students could not be loaded.')).finally(route);
+</script>
+</body>
+</html>
